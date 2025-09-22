@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculator — Portfolio Project</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Tailwind Play CDN for utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* small custom tweaks */
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #0b1220 100%);
+      min-height: 100vh;
+    }
+
+    .calc-card {
+      max-width: 420px;
+      margin: auto;
+    }
+
+    .display {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+
+    .small-display {
+      color: #94a3b8;
+      font-size: 0.90rem;
+    }
+
+    .btn-calc {
+      min-width: 56px;
+      min-height: 56px;
+      font-size: 1.05rem;
+    }
+
+    .btn-op {
+      background: linear-gradient(180deg, #f97316, #fb923c);
+      color: white;
+    }
+
+    .btn-eq {
+      background: linear-gradient(180deg, #06b6d4, #0891b2);
+      color: white;
+    }
+
+    .btn-fn {
+      background: linear-gradient(180deg, #7c3aed, #5b21b6);
+      color: white;
+    }
+
+    .muted-txt {
+      color: #cbd5e1;
+    }
+
+    .shadow-glow {
+      box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+    }
+  </style>
+</head>
+
+<body class="py-8">
+
+  <div class="calc-card card shadow-glow rounded-2xl p-4">
+    <div class="card-body text-white">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <h4 class="mb-0">Calculator</h4>
+          <div class="small-display">Basic + Scientific — perfect for portfolio demos</div>
+        </div>
+        <div class="text-end muted-txt">
+          <div>Raffay Z.</div>
+          <div class="small">Pure JS • No build • Deploy instantly</div>
+        </div>
+      </div>
+
+      <!-- Display -->
+      <div class="mb-3">
+        <div id="smallOutput" class="small-display text-end px-3"></div>
+        <div id="display"
+          class="display bg-white text-gray-900 rounded-2xl p-3 text-end text-nowrap overflow-auto shadow" tabindex="0">
+          0
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="row g-2">
+        <!-- First row: functions -->
+        <div class="col-3"><button class="btn btn-fn btn-calc w-100" data-action="fn" data-value="Math.PI">π</button>
+        </div>
+        <div class="col-3"><button class="btn btn-fn btn-calc w-100" data-action="fn" data-value="Math.E">e</button>
+        </div>
+        <div class="col-3"><button class="btn btn-fn btn-calc w-100" data-action="fn" data-value="Math.sqrt(">√</button>
+        </div>
+        <div class="col-3"><button class="btn btn-fn btn-calc w-100" data-action="fn" data-value="(">( )</button></div>
+
+        <!-- second row -->
+        <div class="col-3">
+          <button class="btn btn-light btn-calc w-100 text-gray-900" data-action="clear">C</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-light btn-calc w-100 text-gray-900" data-action="back">⌫</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-light btn-calc w-100 text-gray-900" data-action="fn" data-value="%">%</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-op btn-calc w-100" data-action="op" data-value="/">÷</button>
+        </div>
+
+
+        <!-- numbers and ops -->
+        <div class="col-3"><button class="btn btn-light btn-calc w-100" data-action="num">7</button></div>
+        <div class="col-3"><button class="btn btn-light btn-calc w-100" data-action="num">8</button></div>
+        <div class="col-3"><button class="btn btn-light btn-calc w-100" data-action="num">9</button></div>
+        <div class="col-3"><button class="btn btn-op btn-calc w-100" data-action="op" data-value="*">×</button></div>
+
+        <div class="col-3"><button class="btn btn-light btn-calc w-100" data-action="num">4</button></div>
+        <div class="col-3"><button class="btn btn-light btn-calc w-100" data-action="num">5</button></div>
+        <div class="col-3"><button class="btn btn-light btn-calc w-100" data-action="num">6</button></div>
+        <div class="col-3"><button class="btn btn-op btn-calc w-100" data-action="op" data-value="-">−</button></div>
+
+        <div class="col-3"><button class="btn btn-light btn-calc w-100" data-action="num">1</button></div>
+        <div class="col-3"><button class="btn btn-light btn-calc w-100" data-action="num">2</button></div>
+        <div class="col-3"><button class="btn btn-light btn-calc w-100" data-action="num">3</button></div>
+        <div class="col-3"><button class="btn btn-op btn-calc w-100" data-action="op" data-value="+">+</button></div>
+
+        <div class="col-6"><button class="btn btn-light btn-calc w-100" data-action="num">0</button></div>
+        <div class="col-3"><button class="btn btn-light btn-calc w-100" data-action="num">.</button></div>
+        <div class="col-3"><button class="btn btn-eq btn-calc w-100" data-action="equals">=</button></div>
+
+        <!-- extra scientific row -->
+        <div class="col-3"><button class="btn btn-fn btn-calc w-100" data-action="fn"
+            data-value="Math.sin(">sin</button></div>
+        <div class="col-3"><button class="btn btn-fn btn-calc w-100" data-action="fn"
+            data-value="Math.cos(">cos</button></div>
+        <div class="col-3"><button class="btn btn-fn btn-calc w-100" data-action="fn"
+            data-value="Math.tan(">tan</button></div>
+        <div class="col-3"><button class="btn btn-fn btn-calc w-100" data-action="fn"
+            data-value="Math.log10 ? Math.log10(" + " : Math.log(" + ">log</button></div>
+
+        
+      </div>
+
+      <div class=" mt-3 small-display">
+            Tip: Use keyboard numbers, Enter for equals, Backspace to delete. Trig expects radians (JS Math).
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript logic -->
+    <script>
+      (function () {
+        const displayEl = document.getElementById('display');
+        const smallOutput = document.getElementById('smallOutput');
+        const btns = document.querySelectorAll('[data-action]');
+        let expression = '';       // internal expression (JS compatible)
+        let lastAnswer = '';       // store last result
+        const show = (text) => displayEl.textContent = text || '0';
+        const showSmall = (txt) => smallOutput.textContent = txt || '';
+
+        function safePush(value, type = 'raw') {
+          // type raw: push as visible and also to expression if numeric/op
+          // value may be direct JS snippet for functions (like Math.sqrt()
+          expression += value;
+          show(expression);
+        }
+
+        // initialize
+        show('0');
+        showSmall('');
+
+        // map special visual inputs to JS-friendly tokens
+        function handleNumVal(v) {
+          // numbers and dot
+          safePush(v);
+        }
+
+        function handleOp(op) {
+          // op like + - * /
+          safePush(op);
+        }
+
+        function handleFn(jsSnippet) {
+          // if user clicked '(' button show both parentheses
+          if (jsSnippet === '(') {
+            safePush('(');
+            return;
+          }
+          // For percentage symbol: convert to /100
+          if (jsSnippet === '%') {
+            // convert last number to number/100: simple approach: append /100
+            safePush('/100');
+            return;
+          }
+          // For functions like Math.sqrt( or Math.sin( etc. we append them directly
+          safePush(jsSnippet);
+        }
+
+        function clearAll() {
+          expression = '';
+          show('0');
+          showSmall('');
+        }
+
+        function backspace() {
+          if (expression.length === 0) { show('0'); return; }
+          expression = expression.slice(0, -1);
+          show(expression || '0');
+        }
+
+        function safeEval(expr) {
+          // Basic sanitization: allow only specific chars and "Math." tokens and digits and operators.
+          // We'll replace caret ^ with ** and handle 'pi'/'e' if present (we used Math.PI/Math.E already)
+          try {
+            // convert any accidental unicode minus sign etc
+            expr = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/–/g, '-');
+
+            // replace ^ with **
+            expr = expr.replace(/\^/g, '**');
+
+            // replace standalone percent char (should already be /100 if pressed)
+            // evaluate with Function
+            // Block suspicious words
+            const blacklist = /(?:window|document|eval|fetch|XMLHttpRequest|process|require|alert|localStorage)/i;
+            if (blacklist.test(expr)) throw new Error('Invalid input');
+
+            // Create a function and evaluate. This allows Math.* constructs to run.
+            const fn = new Function('return (' + expr + ')');
+            const res = fn();
+            return res;
+          } catch (e) {
+            console.error('Calc eval error', e);
+            return 'Error';
+          }
+        }
+
+        function equals() {
+          if (!expression) return;
+          const result = safeEval(expression);
+          showSmall(expression + ' =');
+          if (result === 'Error' || typeof result === 'undefined' || Number.isNaN(result)) {
+            show('Error');
+            lastAnswer = '';
+          } else {
+            // round nicely
+            let out = result;
+            if (typeof out === 'number') {
+              // limit to 12 significant digits
+              out = parseFloat(out.toPrecision(12));
+            }
+            show(String(out));
+            lastAnswer = String(out);
+            expression = String(out); // allow chaining
+          }
+        }
+
+        // Button clicks
+        btns.forEach(b => {
+          b.addEventListener('click', () => {
+            const action = b.getAttribute('data-action');
+            const val = b.getAttribute('data-value');
+            if (action === 'num') {
+              handleNumVal(b.textContent.trim());
+            } else if (action === 'op') {
+              handleOp(val || b.textContent.trim());
+            } else if (action === 'fn') {
+              handleFn(val || b.textContent.trim());
+            } else if (action === 'clear') {
+              clearAll();
+            } else if (action === 'back') {
+              backspace();
+            } else if (action === 'equals') {
+              equals();
+            }
+          });
+        });
+
+        // Extra controls
+        document.getElementById('plusMinus').addEventListener('click', () => {
+          // Try to flip sign of current expression / last number
+          // Simple approach: if expression empty, prepend '-'
+          if (!expression) {
+            expression = '-';
+            show(expression);
+            return;
+          }
+          // If expression is a number currently, flip sign
+          // We'll try to find last number chunk and toggle sign
+          const parts = expression.match(/(-?\d+\.?\d*$)/);
+          if (parts && parts[0]) {
+            const last = parts[0];
+            const idx = expression.lastIndexOf(last);
+            const flipped = (last.startsWith('-')) ? last.slice(1) : '-' + last;
+            expression = expression.slice(0, idx) + flipped;
+            show(expression);
+          } else {
+            // fallback: prepend negative sign
+            expression = '-' + expression;
+            show(expression);
+          }
+        });
+
+        document.getElementById('ansBtn').addEventListener('click', () => {
+          if (lastAnswer) {
+            expression += lastAnswer;
+            show(expression);
+          }
+        });
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+          if (e.key >= '0' && e.key <= '9') {
+            handleNumVal(e.key);
+          } else if (e.key === '.') {
+            handleNumVal('.');
+          } else if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') {
+            handleOp(e.key);
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            equals();
+          } else if (e.key === 'Backspace') {
+            backspace();
+          } else if (e.key === '%') {
+            handleFn('%');
+          } else if (e.key === '(' || e.key === ')') {
+            safePush(e.key);
+          } else if (e.key === '^') {
+            safePush('**');
+          }
+        });
+
+        // friendly click focus for accessibility
+        displayEl.addEventListener('click', () => displayEl.focus());
+      })();
+    </script>
+
+</body>
+
+</html>
